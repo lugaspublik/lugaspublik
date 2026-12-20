@@ -1,19 +1,5 @@
 [
-  {
-    "id": "berita-002",
-    "judul": "Drainase Tersumbat Dua Pekan, Jalan Berlubang di Kota Bogor Picu Kecelakaan Pemotor",
-    "rubrik": "Berita Warga",
-    "utama": true,
-    "ringkasan": "Warga di salah satu ruas jalan penghubung Kota Bogor mengeluhkan kerusakan aspal yang berlubang dan tergenang air setiap hujan deras.",
-    "gambar": "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1200&q=80",
-    "caption": "Ilustrasi kondisi jalan tergenang di wilayah Bogor (Dok. Warga, 20/12/2026)",
-    "penulis": "Uus Nursamsu",
-    "tanggal": "20 Des 2026, 14:30 WIB",
-    "lokasi": "KOTA BOGOR",
-    "isi": "Warga di salah satu wilayah Kota Bogor mengeluhkan kerusakan jalan penghubung utama yang berlubang dan kerap tergenang air pada Minggu pagi (20/12/2026). Kondisi tersebut dinilai membahayakan pengguna jalan, terutama pelajar dan pengendara sepeda motor yang melintas setiap hari.\n\nKerusakan dipicu oleh saluran drainase di sisi jalan yang tersumbat sejak dua pekan terakhir. Akibatnya, setiap kali hujan deras turun, air meluap ke badan jalan dan menutupi lubang-lubang aspal sehingga sulit dihindari pengendara.\n\nKetua RT setempat menyatakan insiden kecelakaan sudah berulang kali terjadi dalam beberapa hari terakhir. \"Sudah dua kali motor jatuh minggu ini,\" ujarnya.\n\nWarga berharap pemerintah setempat dan dinas terkait segera turun tangan membersihkan saluran drainase serta memperbaiki badan jalan yang rusak guna mencegah korban berikutnya.",
-    "catatan_redaksi": "Redaksi LugasPublik telah berupaya meminta konfirmasi kepada pihak kelurahan setempat melalui pesan WhatsApp pada Minggu (20/12/2026). Hingga berita ini diterbitkan, pihak kelurahan belum memberikan tanggapan resmi."
-  },
-  {
+   {
     "id": "berita-001",
     "judul": "Warga Minta Transparansi Jadwal Perbaikan Jalan Penghubung Desa",
     "rubrik": "Kebijakan & Layanan",
