@@ -1,9 +1,9 @@
 [
              {
   "id": "20261223-opini-viral-dulu-dikerjakan-kemudian",
-  "tanggal": "2026-12-23",
+  "tanggal": "23 Des 2026, 14:36 WIB",
   "rubrik": "Opini & Pengumuman",
-  "sub_rubrik": "Opini",
+  "utama": true,
   "judul": "Viral Dulu, Dikerjakan Kemudian: Apakah Kebijakan Publik Kini Tunduk pada Algoritma?",
   "penulis": "Uus Nursamsu",
   "peran_penulis": "Pemerhati Isu Sosial & Digital di Bogor",
@@ -31,7 +31,7 @@
     "id": "20261221-opini-kajian-reaktivasi-stasiun-ciomas",
     "judul": "Reaktivasi Stasiun Ciomas dalam Kacamata Tata Ruang: Mengapa Sepinya Penumpang adalah Alarm Perencanaan?",
     "rubrik": "Opini & Pengumuman",
-    "utama": true,
+    "utama": false,
     "ringkasan": "Analisis mendalam perspektif tata ruang kota dan perkeretaapian mengenai reaktivasi Stasiun Ciomas: mulai dari masalah first-mile, headway kereta, hingga alarm rendahnya okupansi penumpang.",
     "gambar": "data/images/stasiun-ciomas1.jpg",
     "caption": "Suasana kawasan Stasiun Ciomas di Kelurahan Kertamaya, Bogor Selatan (Dok. LugasPublik)",
