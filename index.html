@@ -141,6 +141,7 @@
       </div>
       <div id="jumlah-indeks" class="text-xs text-[#4B5563] mb-3"></div>
       <div id="wadah-indeks" class="divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]"></div>
+      <div id="pagination-indeks" class="flex items-center justify-center gap-2 mt-6"></div>
     </div>
 
     <!-- VIEW ARTIKEL -->
@@ -204,6 +205,8 @@
   <script>
     let semuaBerita = [];
     let rubrikAktif = 'Semua';
+    let halamanIndeks = 1;
+    const ITEM_PER_HALAMAN_INDEKS = 10;
 
     const CONTOH_CADANGAN = [
       {
@@ -256,6 +259,25 @@
       const jumlahKata = String(teks || '').trim().split(/\s+/).filter(Boolean).length;
       const menit = Math.max(1, Math.ceil(jumlahKata / 180));
       return `${menit} menit baca`;
+    }
+
+    function ambilPoinIntiOtomatis(berita) {
+      if (Array.isArray(berita.poin_inti) && berita.poin_inti.length > 0) {
+        return berita.poin_inti;
+      }
+      const poin = [];
+      if (berita.ringkasan) {
+        poin.push(String(berita.ringkasan).trim());
+      }
+      const paragraf = String(berita.isi || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      for (const p of paragraf) {
+        if (poin.length >= 3) break;
+        const kalimatPertama = (p.match(/[^.!?]+[.!?]+/) || [p])[0].trim();
+        if (kalimatPertama.length > 25 && !poin.some(x => x.toLowerCase() === kalimatPertama.toLowerCase())) {
+          poin.push(kalimatPertama);
+        }
+      }
+      return poin;
     }
 
     function tampilkanTanggalHariIni() {
@@ -334,21 +356,32 @@
       document.getElementById('view-indeks').classList.remove('hidden');
       document.getElementById('filter-indeks-rubrik').value = 'Semua';
       document.title = 'Indeks Berita — LugasPublik';
-      renderIndeks('Semua');
+      halamanIndeks = 1;
+      renderIndeks('Semua', 1);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function renderIndeks(rubrik) {
+    function renderIndeks(rubrik, halaman = 1) {
+      halamanIndeks = halaman;
       const list = rubrik === 'Semua'
         ? semuaBerita
         : semuaBerita.filter(b => b.rubrik === rubrik);
-      document.getElementById('jumlah-indeks').textContent = `Menampilkan ${list.length} arsip berita`;
+      const totalHalaman = Math.max(1, Math.ceil(list.length / ITEM_PER_HALAMAN_INDEKS));
+      if (halamanIndeks > totalHalaman) halamanIndeks = totalHalaman;
+      const mulai = (halamanIndeks - 1) * ITEM_PER_HALAMAN_INDEKS;
+      const halamanList = list.slice(mulai, mulai + ITEM_PER_HALAMAN_INDEKS);
+
+      document.getElementById('jumlah-indeks').textContent = `Menampilkan ${halamanList.length} dari ${list.length} arsip berita (Halaman ${halamanIndeks}/${totalHalaman})`;
       const wadah = document.getElementById('wadah-indeks');
+      const wadahPaging = document.getElementById('pagination-indeks');
+
       if (list.length === 0) {
         wadah.innerHTML = `<p class="text-sm text-[#4B5563] py-8 text-center">Belum ada arsip berita di rubrik ini.</p>`;
+        if (wadahPaging) wadahPaging.innerHTML = '';
         return;
       }
-      wadah.innerHTML = list.map(b => `
+
+      wadah.innerHTML = halamanList.map(b => `
         <article onclick="bukaArtikel('${escapeHTML(b.id)}')" class="cursor-pointer group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F4F5F7]/60 px-2 transition">
           <div>
             <div class="flex items-center gap-2 text-[11px] mb-1">
@@ -362,6 +395,21 @@
           <span class="text-xs font-bold text-[#B91C1C] shrink-0 group-hover:underline">Baca →</span>
         </article>
       `).join('');
+
+      if (wadahPaging) {
+        if (totalHalaman <= 1) {
+          wadahPaging.innerHTML = '';
+        } else {
+          const tombolAngka = Array.from({ length: totalHalaman }, (_, i) => i + 1).map(n => `
+            <button onclick="renderIndeks('${escapeHTML(rubrik)}', ${n})" class="px-3 py-1.5 text-xs font-bold rounded border transition ${n === halamanIndeks ? 'bg-[#111827] text-white border-[#111827]' : 'bg-white text-[#111827] border-[#E5E7EB] hover:bg-[#F4F5F7]'}">${n}</button>
+          `).join('');
+          wadahPaging.innerHTML = `
+            <button onclick="renderIndeks('${escapeHTML(rubrik)}', ${halamanIndeks - 1})" ${halamanIndeks === 1 ? 'disabled class="px-3 py-1.5 text-xs font-semibold rounded border border-[#E5E7EB] text-gray-400 cursor-not-allowed"' : 'class="px-3 py-1.5 text-xs font-semibold rounded border border-[#E5E7EB] text-[#111827] hover:bg-[#F4F5F7] transition"'}>‹ Sebelumnya</button>
+            ${tombolAngka}
+            <button onclick="renderIndeks('${escapeHTML(rubrik)}', ${halamanIndeks + 1})" ${halamanIndeks === totalHalaman ? 'disabled class="px-3 py-1.5 text-xs font-semibold rounded border border-[#E5E7EB] text-gray-400 cursor-not-allowed"' : 'class="px-3 py-1.5 text-xs font-semibold rounded border border-[#E5E7EB] text-[#111827] hover:bg-[#F4F5F7] transition"'}>Berikutnya ›</button>
+          `;
+        }
+      }
     }
 
     function renderBeranda() {
@@ -454,6 +502,7 @@
 
       const waTeks = encodeURIComponent(`${b.judul}\n\nBaca selengkapnya di LugasPublik:\n${urlArtikel}`);
       const terkait = semuaBerita.filter(item => item.id !== b.id).slice(0, 3);
+      const poinInti = ambilPoinIntiOtomatis(b);
 
       document.getElementById('isi-halaman-artikel').innerHTML = `
         <div class="text-xs text-[#4B5563] mb-2">
@@ -482,6 +531,15 @@
             : placeholderGambar(b.rubrik)}
           ${b.caption ? `<figcaption class="text-xs italic text-[#4B5563] mt-2">${escapeHTML(b.caption)}</figcaption>` : ''}
         </figure>
+
+        ${poinInti.length > 0 ? `
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] border-l-4 border-l-[#B91C1C] rounded-r p-4 sm:p-5 mb-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#111827] mb-2.5">Inti Berita</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-[#111827] leading-relaxed">
+              ${poinInti.map(p => `<li>${escapeHTML(p)}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
 
         <div class="isi-artikel">${htmlIsi}</div>
 
