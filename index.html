@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LugasPublik — Uji Fakta, Kawal Kebijakan</title>
+
+  <!-- Meta Open Graph untuk Pratinjau WhatsApp & Media Sosial -->
+  <meta name="description" content="Portal informasi dan jurnalisme warga independen untuk wilayah Kota dan Kabupaten Bogor. Uji Fakta, Kawal Kebijakan." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LugasPublik" />
+  <meta property="og:title" content="LugasPublik — Uji Fakta, Kawal Kebijakan" />
+  <meta property="og:description" content="Portal informasi dan jurnalisme warga independen untuk wilayah Kota dan Kabupaten Bogor." />
+  <meta property="og:url" content="https://lugaspublik.github.io/lugaspublik/" />
+  <meta property="og:image" content="https://lugaspublik.github.io/lugaspublik/data/images/logo-lp.jpg" />
+  <link rel="icon" href="data/images/logo-lp.jpg" type="image/jpeg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,8 +57,13 @@
     <div class="max-w-[1200px] mx-auto px-4 h-[68px] flex items-center justify-between gap-4">
       <!-- Logo & Nama Media -->
       <button onclick="kembaliKeBeranda()" class="flex items-center gap-3 text-left focus:outline-none shrink-0">
-      <img src="data/images/logo-lp.jpg" alt="Logo LugasPublik" class="w-10 h-10 rounded-md object-cover shrink-0" />
-          <div>
+        <div class="w-10 h-10 rounded-md bg-[#111827] border-2 border-[#B91C1C] flex flex-col items-center justify-center shrink-0">
+          <div class="font-serif-editorial font-bold text-base leading-none tracking-tighter">
+            <span class="text-white">L</span><span class="text-[#B91C1C]">P</span>
+          </div>
+          <div class="w-5 h-[2px] bg-white/80 rounded-full mt-0.5"></div>
+        </div>
+        <div>
           <div class="font-serif-editorial font-bold text-2xl leading-none tracking-tight text-[#111827]">
             Lugas<span class="text-[#B91C1C]">Publik</span>
           </div>
@@ -121,7 +137,7 @@
       </div>
     </div>
     <div class="border-t border-gray-800 py-4 text-center text-[11px] text-gray-500">
-      © 2026 LugasPublik — All Rights Reserved.
+      © 2026 LugasPublik. All Rights Reserved.
     </div>
   </footer>
 
@@ -215,6 +231,10 @@
       el.textContent = `${tgl} • Edisi Bogor`;
     }
 
+    function getBaseUrl() {
+      return window.location.origin + window.location.pathname;
+    }
+
     async function muatBerita() {
       try {
         const res = await fetch('data/berita.json?v=' + Date.now());
@@ -224,7 +244,15 @@
       } catch (e) {
         semuaBerita = CONTOH_CADANGAN;
       }
-      renderBeranda();
+
+      // Cek apakah link yang dibuka membawa ?id=... (langsung buka artikel)
+      const params = new URLSearchParams(window.location.search);
+      const idArtikel = params.get('id');
+      if (idArtikel && semuaBerita.some(b => b.id === idArtikel)) {
+        bukaArtikel(idArtikel, false);
+      } else {
+        renderBeranda();
+      }
     }
 
     function filterRubrik(rubrik) {
@@ -311,9 +339,16 @@
       `).join('');
     }
 
-    function bukaArtikel(id) {
+    function bukaArtikel(id, updateHistory = true) {
       const b = semuaBerita.find(item => item.id === id);
       if (!b) return;
+
+      // Buat link unik untuk artikel ini
+      const urlArtikel = `${getBaseUrl()}?id=${encodeURIComponent(b.id)}`;
+      if (updateHistory) {
+        window.history.pushState({ id: b.id }, '', urlArtikel);
+      }
+      document.title = `${b.judul} — LugasPublik`;
 
       const paragraf = String(b.isi || '').split(/\n\s*\n/).filter(Boolean);
       const htmlIsi = paragraf.map((p, idx) => {
@@ -323,7 +358,7 @@
         return `<p>${escapeHTML(p)}</p>`;
       }).join('');
 
-      const waTeks = encodeURIComponent(`${b.judul}\n\nBaca selengkapnya di LugasPublik: ${window.location.href}`);
+      const waTeks = encodeURIComponent(`${b.judul}\n\nBaca selengkapnya di LugasPublik:\n${urlArtikel}`);
       const terkait = semuaBerita.filter(item => item.id !== b.id).slice(0, 3);
 
       document.getElementById('isi-halaman-artikel').innerHTML = `
@@ -343,7 +378,7 @@
           </div>
           <div class="flex items-center gap-2">
             <a href="https://wa.me/?text=${waTeks}" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#16A34A] text-white font-bold rounded hover:bg-[#15803D] transition">Share WA</a>
-            <button onclick="salinTautan()" class="px-3 py-1.5 border border-[#E5E7EB] text-[#111827] font-semibold rounded hover:bg-[#F4F5F7] transition">Salin Link</button>
+            <button onclick="salinTautan('${escapeHTML(urlArtikel)}')" class="px-3 py-1.5 border border-[#E5E7EB] text-[#111827] font-semibold rounded hover:bg-[#F4F5F7] transition">Salin Link</button>
           </div>
         </div>
 
@@ -399,11 +434,26 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function kembaliKeBeranda() {
+    function kembaliKeBeranda(updateHistory = true) {
+      if (updateHistory) {
+        window.history.pushState({}, '', getBaseUrl());
+      }
+      document.title = 'LugasPublik — Uji Fakta, Kawal Kebijakan';
       document.getElementById('view-artikel').classList.add('hidden');
       document.getElementById('view-beranda').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
+    // Dukung tombol Back / Forward di browser HP
+    window.addEventListener('popstate', () => {
+      const params = new URLSearchParams(window.location.search);
+      const idArtikel = params.get('id');
+      if (idArtikel && semuaBerita.some(b => b.id === idArtikel)) {
+        bukaArtikel(idArtikel, false);
+      } else {
+        kembaliKeBeranda(false);
+      }
+    });
 
     function bukaPencarian() {
       document.getElementById('modal-cari').classList.remove('hidden');
@@ -493,7 +543,7 @@
           </div>
           <div class="bg-[#F4F5F7] border border-[#E5E7EB] rounded p-4 text-xs sm:text-sm space-y-1">
             <div><strong>Email Resmi:</strong> lugaspublik@gmail.com</div>
-            <div><strong>WhatsApp Resmi:</strong> 0819-1979-0907</div>
+            <div><strong>WhatsApp Resmi:</strong> 0819-19790907</div>
             <div class="text-xs text-[#4B5563] pt-1">Subjek pesan: <em>Hak Jawab / Koreksi — [Judul Berita]</em></div>
           </div>
         `
@@ -512,15 +562,16 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    function salinTautan() {
+    function salinTautan(urlCustom) {
+      const teks = urlCustom || window.location.href;
       const dummy = document.createElement('textarea');
-      dummy.value = window.location.href;
+      dummy.value = teks;
       document.body.appendChild(dummy);
       dummy.select();
       document.execCommand('copy');
       document.body.removeChild(dummy);
       const t = document.getElementById('toast');
-      t.textContent = 'Tautan berhasil disalin!';
+      t.textContent = 'Tautan berita berhasil disalin!';
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 2500);
     }
