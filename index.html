@@ -443,9 +443,12 @@
       document.getElementById('view-beranda').classList.add('hidden');
       document.getElementById('view-artikel').classList.remove('hidden');
 
-      const paragrafHTML = (b.isi || '')
-        .split('\n')
-        .map(p => p.trim())
+            const daftarParagraf = Array.isArray(b.isi)
+        ? b.isi
+        : String(b.isi || '').split('\n');
+
+      const paragrafHTML = daftarParagraf
+        .map(p => String(p).trim())
         .filter(Boolean)
         .map((p, idx) => {
           if (idx === 0) {
