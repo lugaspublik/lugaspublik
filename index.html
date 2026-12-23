@@ -40,17 +40,33 @@
     @media (min-width: 768px) {
       .isi-artikel p { font-size: 1.125rem; }
     }
+    /* Animasi Running Text Berita Terbaru */
+    @keyframes ticker-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- HEADER & NAVIGASI -->
   <header class="sticky top-0 z-40 bg-white border-b-2 border-[#111827]">
-    <!-- Top Bar Tipis: Tanggal Otomatis & Edisi -->
+    <!-- Top Bar Tipis: Tanggal Otomatis & Running Text Berita -->
     <div class="bg-[#F4F5F7] border-b border-[#E5E7EB]">
-      <div class="max-w-[1200px] mx-auto px-4 h-7 flex items-center justify-between text-[11px] font-medium text-[#4B5563]">
-        <span id="tanggal-hari-ini">Edisi Bogor</span>
-        <span class="hidden sm:inline">Portal Informasi &amp; Jurnalisme Warga Independen</span>
+      <div class="max-w-[1200px] mx-auto px-4 h-7 flex items-center gap-3 text-[11px] font-medium text-[#4B5563]">
+        <span id="tanggal-hari-ini" class="shrink-0">Edisi Bogor</span>
+        <span class="shrink-0 bg-[#B91C1C] text-white text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded">Terbaru</span>
+        <div class="flex-1 overflow-hidden relative">
+          <div id="running-text-berita" class="ticker-track items-center gap-6 whitespace-nowrap"></div>
+        </div>
       </div>
     </div>
 
@@ -245,6 +261,8 @@
         semuaBerita = CONTOH_CADANGAN;
       }
 
+      renderRunningText();
+
       // Cek apakah link yang dibuka membawa ?id=... (langsung buka artikel)
       const params = new URLSearchParams(window.location.search);
       const idArtikel = params.get('id');
@@ -253,6 +271,18 @@
       } else {
         renderBeranda();
       }
+    }
+
+    function renderRunningText() {
+      const wadah = document.getElementById('running-text-berita');
+      if (!wadah) return;
+      const terbaru = semuaBerita.slice(0, 5);
+      if (terbaru.length === 0) return;
+      const itemHTML = terbaru.map(b =>
+        `<button onclick="bukaArtikel('${escapeHTML(b.id)}')" class="hover:text-[#B91C1C] transition font-medium text-[#111827] mr-6">• ${escapeHTML(b.judul)}</button>`
+      ).join('');
+      // Gandakan agar guliran teks berjalan mulus tanpa jeda kosong
+      wadah.innerHTML = itemHTML + itemHTML;
     }
 
     function filterRubrik(rubrik) {
