@@ -389,7 +389,7 @@
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div class="md:col-span-7 overflow-hidden rounded bg-[#F4F5F7]">
               ${hero.gambar
-                ? `<img src="${escapeHTML(hero.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(hero.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.02] transition duration-300" />`
+                ? `<img src="${escapeHTML(hero.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(hero.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.02] transition duration-300" />`
                 : placeholderGambar(hero.rubrik)}
             </div>
             <div class="md:col-span-5">
@@ -417,7 +417,7 @@
         <article onclick="bukaArtikel('${escapeHTML(item.id)}')" class="cursor-pointer group flex flex-col border-b border-[#E5E7EB] pb-5">
           <div class="mb-3 overflow-hidden rounded bg-[#F4F5F7]">
             ${item.gambar
-              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.03] transition duration-300" />`
+              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
               : placeholderGambar(item.rubrik)}
           </div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] mb-1">${escapeHTML(item.rubrik)}</span>
@@ -478,7 +478,7 @@
 
         <figure class="mb-6">
           ${b.gambar
-            ? `<img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded" />`
+            ? `<img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-cover rounded" />`
             : placeholderGambar(b.rubrik)}
           ${b.caption ? `<figcaption class="text-xs italic text-[#4B5563] mt-2">${escapeHTML(b.caption)}</figcaption>` : ''}
         </figure>
@@ -509,7 +509,7 @@
                 <div onclick="bukaArtikel('${escapeHTML(t.id)}')" class="cursor-pointer group">
                   <div class="mb-2 overflow-hidden rounded bg-[#F4F5F7]">
                     ${t.gambar
-                      ? `<img src="${escapeHTML(t.gambar)}" onerror="this.src='https://placehold.co/600x340/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(t.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.03] transition duration-300" />`
+                      ? `<img src="${escapeHTML(t.gambar)}" onerror="this.src='https://placehold.co/600x340/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(t.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
                       : placeholderGambar(t.rubrik)}
                   </div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C]">${escapeHTML(t.rubrik)}</span>
