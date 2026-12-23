@@ -120,6 +120,7 @@
       </div>
       <div class="flex flex-wrap gap-5 text-xs font-semibold uppercase tracking-wide items-start">
         <button onclick="bukaModalInfo('pengelola')" class="hover:text-white transition">Pengelola &amp; Redaksi</button>
+        <button onclick="bukaModalInfo('pedoman-siber')" class="hover:text-white transition">Pedoman Media Siber</button>
         <button onclick="bukaModalInfo('disclaimer')" class="hover:text-white transition">Disclaimer</button>
         <button onclick="bukaModalInfo('hak-jawab')" class="hover:text-white transition">Hak Jawab &amp; Koreksi</button>
       </div>
@@ -140,7 +141,7 @@
     </div>
   </div>
 
-  <!-- MODAL INFO (Pengelola, Disclaimer, Hak Jawab) -->
+  <!-- MODAL INFO (Pengelola, Pedoman Siber, Disclaimer, Hak Jawab) -->
   <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-xl max-h-[85vh] rounded-md shadow-xl flex flex-col overflow-hidden">
       <div class="px-5 py-3.5 bg-[#F4F5F7] border-b border-[#E5E7EB] flex items-center justify-between">
@@ -441,16 +442,66 @@
 
     const INFO_MODAL = {
       pengelola: {
-        judul: 'Pengelola & Redaksi',
-        isi: `<p><strong>LugasPublik</strong> adalah portal informasi dan jurnalisme warga independen untuk wilayah Kota dan Kabupaten Bogor.</p><p><strong>Pengelola:</strong> Uus Nursamsu</p>`
+        judul: 'Tentang Pengelola & Redaksi — LugasPublik',
+        isi: `
+          <p><strong>LugasPublik</strong> adalah portal informasi dan jurnalisme warga independen yang berfokus pada penyajian berita lokal, isu pelayanan publik, dan informasi kemasyarakatan di wilayah <strong>Kota dan Kabupaten Bogor</strong>. Saat ini, seluruh pengelolaan, penyuntingan, dan penerbitan konten di situs ini dijalankan secara mandiri oleh pengelola tunggal.</p>
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] rounded p-4 space-y-1.5 text-xs sm:text-sm">
+            <div><strong>Nama Media:</strong> LugasPublik</div>
+            <div><strong>Pendiri, Pengelola &amp; Penanggung Jawab Konten:</strong> Uus Nursamsu</div>
+            <div><strong>Wilayah Fokus:</strong> Kota Bogor, Kabupaten Bogor, dan sekitarnya</div>
+            <div><strong>Alamat Domisili Pengelola:</strong> [Desa Cipicung, Kecamatan Cijeruk, Kabupaten Bogor]</div>
+            <div><strong>Email Redaksi &amp; Hak Jawab:</strong> [lugaspublik@gmail.com]</div>
+            <div><strong>WhatsApp Layanan Informasi &amp; Aduan:</strong> [0819-19790907]</div>
+          </div>
+          <div class="border-l-4 border-[#B91C1C] bg-red-50/70 p-4 rounded-r text-xs sm:text-sm text-[#111827]">
+            <strong>Catatan Transparansi:</strong> Saat ini LugasPublik dikelola secara independen oleh perorangan dan <strong>belum berbadan hukum perusahaan pers maupun terverifikasi Dewan Pers</strong>. Apabila terdapat tulisan dari kontributor warga atau pihak luar, tanggung jawab isi tetap merujuk pada nama penulis yang tercantum dan telah melalui pemeriksaan awal pengelola.
+          </div>
+        `
+      },
+      'pedoman-siber': {
+        judul: 'Pedoman Pemberitaan Media Siber',
+        isi: `
+          <p>Kemerdekaan berpendapat, kemerdekaan berekspresi, dan kemerdekaan pers adalah hak asasi manusia yang dilindungi Pancasila, Undang-Undang Dasar 1945, serta Deklarasi Universal Hak Asasi Manusia PBB. Dalam menyajikan informasi digital, <strong>LugasPublik</strong> mengacu pada prinsip-prinsip <strong>Pedoman Pemberitaan Media Siber</strong>:</p>
+          <ol class="list-decimal pl-5 space-y-2.5 text-[#4B5563]">
+            <li><strong class="text-[#111827]">Ruang Lingkup:</strong> Segala bentuk konten berita, opini, laporan warga, foto, dan informasi publik yang ditayangkan melalui situs LugasPublik.</li>
+            <li><strong class="text-[#111827]">Verifikasi &amp; Keberimbangan Berita:</strong> Pada prinsipnya setiap berita harus melalui verifikasi. Berita yang dapat merugikan pihak lain memerlukan verifikasi pada berita yang sama untuk memenuhi prinsip akurasi dan keberimbangan. Jika upaya konfirmasi belum mendapat jawaban, hal tersebut wajib dicantumkan dalam <em>Catatan Redaksi</em>.</li>
+            <li><strong class="text-[#111827]">Isi Buatan Pengguna (User Generated Content):</strong> Informasi atau aduan yang dikirim warga akan diperiksa terlebih dahulu agar tidak memuat fitnah, hasutan kebencian, SARA, pornografi, atau pelanggaran hukum lainnya.</li>
+            <li><strong class="text-[#111827]">Ralat, Koreksi, dan Hak Jawab:</strong> Ralat, koreksi, dan hak jawab wajib merujuk pada prinsip keterbukaan. Setiap koreksi atas kekeliruan data akan ditautkan dan dijelaskan secara transparan pada berita yang diperbaiki.</li>
+            <li><strong class="text-[#111827]">Pencabutan Berita:</strong> Berita yang telah dipublikasikan hanya dapat dicabut apabila melanggar hukum, memuat data pribadi yang membahayakan, atau terbukti mengandung kekeliruan fatal, disertai alasan pencabutan yang jelas kepada publik.</li>
+            <li><strong class="text-[#111827]">Hak Cipta &amp; Pengutipan:</strong> LugasPublik menghormati hak cipta. Setiap pengutipan dari sumber resmi atau media lain wajib menyebutkan sumber aslinya.</li>
+          </ol>
+        `
       },
       disclaimer: {
-        judul: 'Disclaimer',
-        isi: `<p>Seluruh berita disusun berdasarkan pengamatan dan data yang dapat dipertanggungjawabkan pada saat penulisan. Tulisan berlabel <em>Opini &amp; Pengumuman</em> merupakan pandangan penulis.</p>`
+        judul: 'Disclaimer & Ketentuan Informasi',
+        isi: `
+          <ol class="list-decimal pl-5 space-y-2.5 text-[#4B5563]">
+            <li><strong class="text-[#111827]">Akurasi dan Sumber Informasi:</strong> Seluruh berita dan tulisan di LugasPublik disusun berdasarkan pengamatan langsung, dokumen yang diperoleh, dan keterangan narasumber yang dapat dipertanggungjawabkan pada saat penulisan. Kami berupaya menjaga akurasi dan keberimbangan, namun tidak menjamin bahwa seluruh informasi akan selalu mutakhir tanpa perubahan di kemudian hari.</li>
+            <li><strong class="text-[#111827]">Pemisahan Fakta dan Opini:</strong> Konten yang bersifat analisis, pandangan pribadi, atau tulisan kontributor warga diberi label <em>Opini &amp; Pengumuman</em> dan tidak serta-merta mencerminkan sikap resmi pengelola situs.</li>
+            <li><strong class="text-[#111827]">Koreksi, Ralat, dan Hak Jawab:</strong> LugasPublik terbuka terhadap perbaikan. Apabila terdapat kekeliruan data, salah eja, atau pihak yang merasa perlu menyampaikan klarifikasi/hak jawab atas suatu pemberitaan, silakan hubungi kontak resmi pengelola. Permohonan koreksi yang valid akan ditinjau dan diperbaiki secara transparan disertai catatan perubahan.</li>
+            <li><strong class="text-[#111827]">Tautan dan Konten Eksternal:</strong> Situs ini dapat memuat tautan ke sumber eksternal (seperti dokumen resmi pemerintah atau media lain). Pengelola tidak bertanggung jawab atas perubahan isi atau kebijakan privasi pada situs eksternal tersebut.</li>
+            <li><strong class="text-[#111827]">Penggunaan Kembali Konten:</strong> Pembaca diperbolehkan mengutip sebagian isi berita untuk kepentingan informasi atau diskusi publik dengan wajib mencantumkan sumber <em>LugasPublik</em> beserta tautan asli artikelnya.</li>
+          </ol>
+        `
       },
       'hak-jawab': {
-        judul: 'Hak Jawab & Koreksi',
-        isi: `<p>Jika terdapat kekeliruan data atau Anda ingin menyampaikan hak jawab, silakan hubungi kontak resmi pengelola LugasPublik dengan menyertakan judul berita dan uraian klarifikasi.</p>`
+        judul: 'Panduan Hak Jawab & Koreksi',
+        isi: `
+          <p><strong>LugasPublik</strong> menghormati hak setiap warga maupun instansi untuk meluruskan kekeliruan informasi atau memberikan klarifikasi atas berita yang ditayangkan.</p>
+          <div class="space-y-1.5 text-[#4B5563]">
+            <p><strong class="text-[#111827]">Cara Mengajukan:</strong></p>
+            <ol class="list-decimal pl-5 space-y-1.5">
+              <li>Sertakan nama lengkap/identitas pengirim dan hubungan dengan subjek berita.</li>
+              <li>Cantumkan judul atau tautan berita serta bagian yang dikoreksi atau ditanggapi.</li>
+              <li>Tuliskan uraian klarifikasi singkat beserta bukti pendukung (jika ada).</li>
+            </ol>
+          </div>
+          <div class="bg-[#F4F5F7] border border-[#E5E7EB] rounded p-4 text-xs sm:text-sm space-y-1">
+            <div><strong>Email Resmi:</strong> [lugaspublik@gmail.com]</div>
+            <div><strong>WhatsApp Resmi:</strong> [0819-1979-0907]</div>
+            <div class="text-xs text-[#4B5563] pt-1">Subjek pesan: <em>Hak Jawab / Koreksi — [Judul Berita]</em></div>
+          </div>
+        `
       }
     };
 
