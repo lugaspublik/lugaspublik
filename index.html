@@ -105,6 +105,7 @@
         <button onclick="filterRubrik('Kebijakan & Layanan')" id="btn-Kebijakan & Layanan" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Kebijakan &amp; Layanan</button>
         <button onclick="filterRubrik('Laporan Khusus')" id="btn-Laporan Khusus" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Laporan Khusus</button>
         <button onclick="filterRubrik('Opini & Pengumuman')" id="btn-Opini & Pengumuman" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Opini &amp; Pengumuman</button>
+        <button onclick="bukaIndeks()" id="btn-Indeks" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Indeks</button>
       </div>
     </nav>
   </header>
@@ -122,6 +123,24 @@
 
       <div id="wadah-hero" class="mb-8"></div>
       <div id="wadah-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- VIEW INDEKS (Arsip Lengkap) -->
+    <div id="view-indeks" class="hidden max-w-[900px] mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-2 border-b-2 border-[#111827]">
+        <h2 class="font-serif-editorial text-lg sm:text-xl font-bold text-[#111827] border-l-4 border-[#B91C1C] pl-3">
+          Indeks Berita
+        </h2>
+        <select id="filter-indeks-rubrik" onchange="renderIndeks(this.value)" class="text-xs font-semibold bg-[#F4F5F7] border border-[#E5E7EB] rounded px-3 py-1.5 text-[#111827] focus:outline-none">
+          <option value="Semua">Semua Rubrik</option>
+          <option value="Berita Warga">Berita Warga</option>
+          <option value="Kebijakan & Layanan">Kebijakan &amp; Layanan</option>
+          <option value="Laporan Khusus">Laporan Khusus</option>
+          <option value="Opini & Pengumuman">Opini &amp; Pengumuman</option>
+        </select>
+      </div>
+      <div id="jumlah-indeks" class="text-xs text-[#4B5563] mb-3"></div>
+      <div id="wadah-indeks" class="divide-y divide-[#E5E7EB] border-t border-b border-[#E5E7EB]"></div>
     </div>
 
     <!-- VIEW ARTIKEL -->
@@ -300,6 +319,51 @@
       renderBeranda();
     }
 
+    function bukaIndeks() {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#111827]', 'text-white', 'font-bold');
+        btn.classList.add('bg-[#F4F5F7]', 'text-[#111827]', 'font-semibold');
+      });
+      const btnIndeks = document.getElementById('btn-Indeks');
+      if (btnIndeks) {
+        btnIndeks.classList.add('bg-[#111827]', 'text-white', 'font-bold');
+        btnIndeks.classList.remove('bg-[#F4F5F7]', 'text-[#111827]', 'font-semibold');
+      }
+      document.getElementById('view-beranda').classList.add('hidden');
+      document.getElementById('view-artikel').classList.add('hidden');
+      document.getElementById('view-indeks').classList.remove('hidden');
+      document.getElementById('filter-indeks-rubrik').value = 'Semua';
+      document.title = 'Indeks Berita — LugasPublik';
+      renderIndeks('Semua');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderIndeks(rubrik) {
+      const list = rubrik === 'Semua'
+        ? semuaBerita
+        : semuaBerita.filter(b => b.rubrik === rubrik);
+      document.getElementById('jumlah-indeks').textContent = `Menampilkan ${list.length} arsip berita`;
+      const wadah = document.getElementById('wadah-indeks');
+      if (list.length === 0) {
+        wadah.innerHTML = `<p class="text-sm text-[#4B5563] py-8 text-center">Belum ada arsip berita di rubrik ini.</p>`;
+        return;
+      }
+      wadah.innerHTML = list.map(b => `
+        <article onclick="bukaArtikel('${escapeHTML(b.id)}')" class="cursor-pointer group py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F4F5F7]/60 px-2 transition">
+          <div>
+            <div class="flex items-center gap-2 text-[11px] mb-1">
+              <span class="font-bold uppercase tracking-wider text-[#B91C1C]">${escapeHTML(b.rubrik)}</span>
+              <span class="text-[#4B5563]">• ${escapeHTML(b.tanggal)}</span>
+            </div>
+            <h3 class="font-serif-editorial text-base font-bold text-[#111827] group-hover:text-[#B91C1C] transition leading-snug">
+              ${escapeHTML(b.judul)}
+            </h3>
+          </div>
+          <span class="text-xs font-bold text-[#B91C1C] shrink-0 group-hover:underline">Baca →</span>
+        </article>
+      `).join('');
+    }
+
     function renderBeranda() {
       const list = rubrikAktif === 'Semua'
         ? semuaBerita
@@ -323,9 +387,9 @@
       heroEl.innerHTML = `
         <article onclick="bukaArtikel('${escapeHTML(hero.id)}')" class="cursor-pointer group border-b border-[#E5E7EB] pb-6">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-            <div class="md:col-span-7 overflow-hidden rounded">
+            <div class="md:col-span-7 overflow-hidden rounded bg-[#F4F5F7]">
               ${hero.gambar
-                ? `<img src="${escapeHTML(hero.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(hero.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.02] transition duration-300" />`
+                ? `<img src="${escapeHTML(hero.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(hero.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.02] transition duration-300" />`
                 : placeholderGambar(hero.rubrik)}
             </div>
             <div class="md:col-span-5">
@@ -351,9 +415,9 @@
 
       gridEl.innerHTML = lainnya.map(item => `
         <article onclick="bukaArtikel('${escapeHTML(item.id)}')" class="cursor-pointer group flex flex-col border-b border-[#E5E7EB] pb-5">
-          <div class="mb-3 overflow-hidden rounded">
+          <div class="mb-3 overflow-hidden rounded bg-[#F4F5F7]">
             ${item.gambar
-              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
+              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.03] transition duration-300" />`
               : placeholderGambar(item.rubrik)}
           </div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] mb-1">${escapeHTML(item.rubrik)}</span>
@@ -414,7 +478,7 @@
 
         <figure class="mb-6">
           ${b.gambar
-            ? `<img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-cover rounded" />`
+            ? `<img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded" />`
             : placeholderGambar(b.rubrik)}
           ${b.caption ? `<figcaption class="text-xs italic text-[#4B5563] mt-2">${escapeHTML(b.caption)}</figcaption>` : ''}
         </figure>
@@ -443,9 +507,9 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               ${terkait.map(t => `
                 <div onclick="bukaArtikel('${escapeHTML(t.id)}')" class="cursor-pointer group">
-                  <div class="mb-2 overflow-hidden rounded">
+                  <div class="mb-2 overflow-hidden rounded bg-[#F4F5F7]">
                     ${t.gambar
-                      ? `<img src="${escapeHTML(t.gambar)}" onerror="this.src='https://placehold.co/600x340/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(t.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
+                      ? `<img src="${escapeHTML(t.gambar)}" onerror="this.src='https://placehold.co/600x340/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(t.judul)}" class="w-full aspect-video object-contain bg-[#F4F5F7] rounded group-hover:scale-[1.03] transition duration-300" />`
                       : placeholderGambar(t.rubrik)}
                   </div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C]">${escapeHTML(t.rubrik)}</span>
@@ -460,6 +524,7 @@
       `;
 
       document.getElementById('view-beranda').classList.add('hidden');
+      document.getElementById('view-indeks').classList.add('hidden');
       document.getElementById('view-artikel').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -470,6 +535,7 @@
       }
       document.title = 'LugasPublik — Uji Fakta, Kawal Kebijakan';
       document.getElementById('view-artikel').classList.add('hidden');
+      document.getElementById('view-indeks').classList.add('hidden');
       document.getElementById('view-beranda').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
