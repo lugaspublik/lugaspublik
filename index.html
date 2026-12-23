@@ -61,8 +61,8 @@
   <header class="sticky top-0 z-40 bg-white border-b-2 border-[#111827]">
     <!-- Top Bar Tipis: Tanggal Otomatis & Running Text Berita -->
     <div class="bg-[#F4F5F7] border-b border-[#E5E7EB]">
-      <div class="max-w-[1200px] mx-auto px-4 h-7 flex items-center gap-3 text-[11px] font-medium text-[#4B5563]">
-        <span id="tanggal-hari-ini" class="shrink-0">Edisi Bogor</span>
+      <div class="max-w-[1200px] mx-auto px-4 h-7 flex items-center gap-2.5 text-[11px] font-medium text-[#4B5563]">
+        <span id="tanggal-hari-ini" class="shrink-0 font-semibold text-[#111827]"></span>
         <span class="shrink-0 bg-[#B91C1C] text-white text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded">Terbaru</span>
         <div class="flex-1 overflow-hidden relative">
           <div id="running-text-berita" class="ticker-track items-center gap-6 whitespace-nowrap"></div>
@@ -242,9 +242,9 @@
     function tampilkanTanggalHariIni() {
       const el = document.getElementById('tanggal-hari-ini');
       if (!el) return;
-      const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const opsi = { day: 'numeric', month: 'short', year: 'numeric' };
       const tgl = new Date().toLocaleDateString('id-ID', opsi);
-      el.textContent = `${tgl} • Edisi Bogor`;
+      el.textContent = tgl;
     }
 
     function getBaseUrl() {
