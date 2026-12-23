@@ -1,30 +1,34 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LugasPublik — Uji Fakta, Kawal Kebijakan</title>
-  <meta name="description" content="Media berita dan jurnalisme warga independen berbasis bukti di Kota dan Kabupaten Bogor." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FFFFFF;
       color: #111827;
-      background-color: #ffffff;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
     .font-serif-editorial {
       font-family: 'Lora', Georgia, serif;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .isi-artikel p {
+      margin-bottom: 1.25rem;
+      line-height: 1.75;
+      font-size: 1.0625rem;
+      color: #111827;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    @media (min-width: 768px) {
+      .isi-artikel p { font-size: 1.125rem; }
     }
   </style>
 </head>
@@ -32,304 +36,159 @@
 
   <!-- HEADER & NAVIGASI -->
   <header class="sticky top-0 z-40 bg-white border-b-2 border-[#111827]">
-    <div class="max-w-[1200px] mx-auto px-4">
-      <div class="flex items-center justify-between h-16">
-        <button onclick="kembaliBeranda()" class="flex items-center gap-2.5 text-left focus:outline-none group">
-          <!-- Logo SVG Monogram LP -->
-          <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="40" height="40" rx="6" fill="#111827"/>
-            <rect x="3" y="3" width="34" height="34" rx="4" stroke="#B91C1C" stroke-width="1.5" stroke-opacity="0.85"/>
-            <path d="M10 11H14.5V25H21.5V29H10V11Z" fill="#FFFFFF"/>
-            <path d="M23 11H29.5C32.2 11 33.8 12.6 33.8 15.2C33.8 17.8 32.2 19.5 29.5 19.5H27V29H23V11ZM27 14.5V16H28.8C29.6 16 30 15.7 30 15.25C30 14.8 29.6 14.5 28.8 14.5H27Z" fill="#B91C1C"/>
-            <rect x="10" y="31.5" width="20" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.7"/>
-          </svg>
-          <div>
-            <div class="font-serif-editorial text-xl sm:text-2xl font-bold tracking-tight leading-none text-[#111827]">
-              Lugas<span class="text-[#B91C1C]">Publik</span>
-            </div>
-            <div class="text-[10px] sm:text-[11px] font-medium text-[#4B5563] mt-0.5 tracking-wide">
-              Uji Fakta, Kawal Kebijakan • Bogor
-            </div>
-          </div>
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button onclick="bukaModalCari()" aria-label="Cari Berita"
-            class="p-2 rounded hover:bg-[#F4F5F7] text-[#111827] transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-          </button>
-          <button onclick="bukaModalInfo('hak-jawab')"
-            class="hidden sm:inline-block px-3 py-1.5 text-xs font-semibold bg-[#B91C1C] text-white rounded hover:bg-red-800 transition">
-            Kirim Aduan / Koreksi
-          </button>
-        </div>
+    <!-- Top Bar Tipis: Tanggal Otomatis & Edisi -->
+    <div class="bg-[#F4F5F7] border-b border-[#E5E7EB]">
+      <div class="max-w-[1200px] mx-auto px-4 h-7 flex items-center justify-between text-[11px] font-medium text-[#4B5563]">
+        <span id="tanggal-hari-ini">Edisi Bogor</span>
+        <span class="hidden sm:inline">Portal Informasi &amp; Jurnalisme Warga Independen</span>
       </div>
-
-      <!-- Menu 4 Rubrik Lokal (Swipe di HP) -->
-      <nav aria-label="Rubrik Berita" class="flex items-center gap-2 py-2.5 border-t border-[#E5E7EB] overflow-x-auto no-scrollbar whitespace-nowrap">
-        <button data-rubrik="Semua" onclick="filterRubrik('Semua')"
-          class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded bg-[#111827] text-white transition">
-          Semua Berita
-        </button>
-        <button data-rubrik="Berita Warga" onclick="filterRubrik('Berita Warga')"
-          class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded bg-[#F4F5F7] text-[#111827] hover:bg-gray-200 transition">
-          Berita Warga
-        </button>
-        <button data-rubrik="Kebijakan & Layanan" onclick="filterRubrik('Kebijakan & Layanan')"
-          class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded bg-[#F4F5F7] text-[#111827] hover:bg-gray-200 transition">
-          Kebijakan & Layanan
-        </button>
-        <button data-rubrik="Laporan Khusus" onclick="filterRubrik('Laporan Khusus')"
-          class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded bg-[#F4F5F7] text-[#111827] hover:bg-gray-200 transition">
-          Laporan Khusus
-        </button>
-        <button data-rubrik="Opini & Pengumuman" onclick="filterRubrik('Opini & Pengumuman')"
-          class="nav-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded bg-[#F4F5F7] text-[#111827] hover:bg-gray-200 transition">
-          Opini & Pengumuman
-        </button>
-      </nav>
     </div>
+
+    <div class="max-w-[1200px] mx-auto px-4 h-[68px] flex items-center justify-between gap-4">
+      <!-- Logo & Nama Media -->
+      <button onclick="kembaliKeBeranda()" class="flex items-center gap-3 text-left focus:outline-none shrink-0">
+        <div class="w-10 h-10 rounded-md bg-[#111827] border-2 border-[#B91C1C] flex flex-col items-center justify-center shrink-0">
+          <div class="font-serif-editorial font-bold text-base leading-none tracking-tighter">
+            <span class="text-white">L</span><span class="text-[#B91C1C]">P</span>
+          </div>
+          <div class="w-5 h-[2px] bg-white/80 rounded-full mt-0.5"></div>
+        </div>
+        <div>
+          <div class="font-serif-editorial font-bold text-2xl leading-none tracking-tight text-[#111827]">
+            Lugas<span class="text-[#B91C1C]">Publik</span>
+          </div>
+          <div class="text-[10px] font-semibold tracking-wider text-[#4B5563] uppercase mt-0.5">
+            Uji Fakta, Kawal Kebijakan • Bogor
+          </div>
+        </div>
+      </button>
+
+      <!-- Tombol Pencarian -->
+      <button onclick="bukaPencarian()" aria-label="Cari berita" class="p-2 rounded hover:bg-[#F4F5F7] text-[#111827] transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bar Filter Rubrik -->
+    <nav class="bg-white border-t border-[#E5E7EB]">
+      <div class="max-w-[1200px] mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="filterRubrik('Semua')" id="btn-Semua" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-bold bg-[#111827] text-white transition">Semua Berita</button>
+        <button onclick="filterRubrik('Berita Warga')" id="btn-Berita Warga" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Berita Warga</button>
+        <button onclick="filterRubrik('Kebijakan & Layanan')" id="btn-Kebijakan & Layanan" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Kebijakan &amp; Layanan</button>
+        <button onclick="filterRubrik('Laporan Khusus')" id="btn-Laporan Khusus" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Laporan Khusus</button>
+        <button onclick="filterRubrik('Opini & Pengumuman')" id="btn-Opini & Pengumuman" class="filter-btn shrink-0 px-3.5 py-1.5 rounded text-xs font-semibold bg-[#F4F5F7] text-[#111827] hover:bg-[#E5E7EB] transition">Opini &amp; Pengumuman</button>
+      </div>
+    </nav>
   </header>
 
   <!-- KONTEN UTAMA -->
   <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 py-6 sm:py-8">
-
-    <!-- Status Fallback jika data/berita.json gagal dimuat -->
-    <div id="info-status" class="hidden mb-4 p-3 rounded border border-amber-300 bg-amber-50 text-xs text-amber-900"></div>
-
-    <!-- TAMPILAN BERANDA -->
-    <section id="view-beranda">
+    <!-- VIEW BERANDA -->
+    <div id="view-beranda">
       <div class="flex items-center justify-between mb-5 pb-2 border-b border-[#E5E7EB]">
-        <h1 id="judul-rubrik" class="font-serif-editorial text-xl sm:text-2xl font-bold text-[#111827] border-l-4 border-[#B91C1C] pl-3">
+        <h2 id="judul-daftar" class="font-serif-editorial text-lg sm:text-xl font-bold text-[#111827] border-l-4 border-[#B91C1C] pl-3">
           Berita Terbaru
-        </h1>
+        </h2>
         <span id="jumlah-berita" class="text-xs font-medium text-[#4B5563]"></span>
       </div>
 
-      <!-- Berita Utama (Hero) -->
       <div id="wadah-hero" class="mb-8"></div>
+      <div id="wadah-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
 
-      <!-- Grid Daftar Berita: 1 kolom HP, 2 kolom Tablet, 3 kolom Laptop -->
-      <div id="wadah-berita" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <p class="text-sm text-[#4B5563] col-span-full">Memuat berita terbaru...</p>
-      </div>
-    </section>
-
-    <!-- TAMPILAN DETAIL ARTIKEL (Zero Distraction, max 720px) -->
-    <article id="view-artikel" class="hidden max-w-[720px] mx-auto">
-      <button onclick="kembaliBeranda()"
-        class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B91C1C] hover:underline mb-5">
+    <!-- VIEW ARTIKEL -->
+    <article id="view-artikel" class="hidden max-w-[760px] mx-auto">
+      <button onclick="kembaliKeBeranda()" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#B91C1C] hover:underline mb-4">
         ← Kembali ke Beranda
       </button>
-      <div id="isi-artikel"></div>
+      <div id="isi-halaman-artikel"></div>
     </article>
-
   </main>
 
-  <!-- FOOTER KEPATUHAN -->
-  <footer class="bg-[#111827] text-gray-200 mt-12">
-    <div class="max-w-[1200px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+  <!-- FOOTER -->
+  <footer class="bg-[#111827] text-gray-300 mt-12">
+    <div class="max-w-[1200px] mx-auto px-4 py-10 flex flex-col md:flex-row justify-between gap-6">
       <div>
-        <div class="flex items-center gap-2.5">
-          <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="40" height="40" rx="6" fill="#1F2937"/>
-            <rect x="3" y="3" width="34" height="34" rx="4" stroke="#EF4444" stroke-width="1.5" stroke-opacity="0.85"/>
-            <path d="M10 11H14.5V25H21.5V29H10V11Z" fill="#FFFFFF"/>
-            <path d="M23 11H29.5C32.2 11 33.8 12.6 33.8 15.2C33.8 17.8 32.2 19.5 29.5 19.5H27V29H23V11ZM27 14.5V16H28.8C29.6 16 30 15.7 30 15.25C30 14.8 29.6 14.5 28.8 14.5H27Z" fill="#EF4444"/>
-            <rect x="10" y="31.5" width="20" height="2" rx="1" fill="#FFFFFF" fill-opacity="0.7"/>
-          </svg>
-          <div class="font-serif-editorial text-xl font-bold text-white leading-none">
-            Lugas<span class="text-red-500">Publik</span>
-          </div>
+        <div class="font-serif-editorial text-2xl font-bold text-white">
+          Lugas<span class="text-[#EF4444]">Publik</span>
         </div>
-        <p class="text-xs text-gray-300 mt-3 leading-relaxed">
-          Portal informasi dan jurnalisme warga independen yang berfokus pada berita lokal, pelayanan publik, dan kepentingan warga Kota dan Kabupaten Bogor.
+        <p class="text-xs text-gray-400 mt-1">Uji Fakta, Kawal Kebijakan • Bogor</p>
+        <p class="text-xs text-gray-400 mt-3 max-w-md leading-relaxed">
+          Portal informasi dan jurnalisme warga independen untuk wilayah Kota dan Kabupaten Bogor.
         </p>
       </div>
-
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Rubrik Lokal</h2>
-        <ul class="space-y-1.5 text-xs">
-          <li><button onclick="filterRubrik('Berita Warga')" class="hover:text-white">Berita Warga</button></li>
-          <li><button onclick="filterRubrik('Kebijakan & Layanan')" class="hover:text-white">Kebijakan & Layanan</button></li>
-          <li><button onclick="filterRubrik('Laporan Khusus')" class="hover:text-white">Laporan Khusus</button></li>
-          <li><button onclick="filterRubrik('Opini & Pengumuman')" class="hover:text-white">Opini & Pengumuman</button></li>
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Redaksi & Kepatuhan</h2>
-        <ul class="space-y-1.5 text-xs">
-          <li><button onclick="bukaModalInfo('redaksi')" class="hover:text-white underline-offset-2 hover:underline">Pengelola & Redaksi</button></li>
-          <li><button onclick="bukaModalInfo('pedoman')" class="hover:text-white underline-offset-2 hover:underline">Pedoman Media Siber</button></li>
-          <li><button onclick="bukaModalInfo('disclaimer')" class="hover:text-white underline-offset-2 hover:underline">Disclaimer</button></li>
-          <li><button onclick="bukaModalInfo('hak-jawab')" class="hover:text-white underline-offset-2 hover:underline">Mekanisme Hak Jawab & Koreksi</button></li>
-        </ul>
+      <div class="flex flex-wrap gap-5 text-xs font-semibold uppercase tracking-wide items-start">
+        <button onclick="bukaModalInfo('pengelola')" class="hover:text-white transition">Pengelola &amp; Redaksi</button>
+        <button onclick="bukaModalInfo('disclaimer')" class="hover:text-white transition">Disclaimer</button>
+        <button onclick="bukaModalInfo('hak-jawab')" class="hover:text-white transition">Hak Jawab &amp; Koreksi</button>
       </div>
     </div>
-    <div class="border-t border-gray-800 py-4 px-4 text-center text-xs text-gray-400">
+    <div class="border-t border-gray-800 py-4 text-center text-[11px] text-gray-500">
       © 2026 LugasPublik — Dikelola oleh Uus Nursamsu.
     </div>
   </footer>
 
   <!-- MODAL PENCARIAN -->
-  <div id="modal-cari" class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-4 pt-16">
-    <div class="bg-white w-full max-w-lg rounded shadow-lg p-5">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="font-serif-editorial text-lg font-bold text-[#111827]">Cari Berita</h2>
-        <button onclick="tutupModalCari()" class="text-gray-500 hover:text-black text-xl leading-none">&times;</button>
+  <div id="modal-cari" class="hidden fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-4 pt-20">
+    <div class="bg-white w-full max-w-lg rounded-md shadow-xl overflow-hidden">
+      <div class="p-3.5 border-b border-[#E5E7EB] flex items-center gap-3">
+        <input id="input-cari" type="text" oninput="prosesCari(this.value)" placeholder="Cari judul, rubrik, atau lokasi..." class="w-full text-sm focus:outline-none text-[#111827]" />
+        <button onclick="tutupModal('modal-cari')" class="text-xs font-bold text-[#4B5563] hover:text-[#111827]">Tutup</button>
       </div>
-      <input id="input-cari" type="text" oninput="jalankanCari()"
-        placeholder="Ketik judul, lokasi, atau kata kunci..."
-        class="w-full px-3 py-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-[#B91C1C]" />
-      <div id="hasil-cari" class="mt-4 max-h-72 overflow-y-auto space-y-2 text-sm"></div>
+      <div id="hasil-cari" class="max-h-72 overflow-y-auto divide-y divide-[#E5E7EB] p-2 text-sm"></div>
     </div>
   </div>
 
-  <!-- MODAL INFORMASI -->
+  <!-- MODAL INFO (Pengelola, Disclaimer, Hak Jawab) -->
   <div id="modal-info" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-2xl max-h-[85vh] rounded shadow-lg flex flex-col">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-[#E5E7EB]">
-        <h2 id="modal-info-judul" class="font-serif-editorial text-lg font-bold text-[#111827]"></h2>
-        <button onclick="tutupModalInfo()" class="text-gray-500 hover:text-black text-2xl leading-none">&times;</button>
+    <div class="bg-white w-full max-w-xl max-h-[85vh] rounded-md shadow-xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#F4F5F7] border-b border-[#E5E7EB] flex items-center justify-between">
+        <span id="modal-info-judul" class="font-serif-editorial font-bold text-base text-[#111827]">Informasi</span>
+        <button onclick="tutupModal('modal-info')" class="text-xl leading-none text-[#4B5563] hover:text-[#111827]">&times;</button>
       </div>
-      <div id="modal-info-isi" class="p-5 overflow-y-auto text-sm leading-relaxed text-gray-800 space-y-3"></div>
+      <div id="modal-info-isi" class="p-5 overflow-y-auto text-sm text-[#111827] leading-relaxed space-y-3"></div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#111827] text-white text-xs font-medium px-4 py-2.5 rounded shadow"></div>
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#111827] text-white text-xs font-semibold px-4 py-2.5 rounded shadow-lg"></div>
 
   <script>
-    const BERITA_CADANGAN = [
-      {
-        id: "berita-002",
-        judul: "Drainase Tersumbat Dua Pekan, Jalan Berlubang di Kota Bogor Picu Kecelakaan Pemotor",
-        rubrik: "Berita Warga",
-        utama: true,
-        ringkasan: "Warga di salah satu ruas jalan penghubung Kota Bogor mengeluhkan kerusakan aspal yang berlubang dan tergenang air setiap hujan deras.",
-        gambar: "https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?auto=format&fit=crop&w=1200&q=80",
-        caption: "Ilustrasi kondisi jalan tergenang di wilayah Bogor (Dok. Warga, 20/12/2026)",
-        penulis: "Uus Nursamsu",
-        tanggal: "20 Des 2026, 14:30 WIB",
-        lokasi: "KOTA BOGOR",
-        isi: "Warga di salah satu wilayah Kota Bogor mengeluhkan kerusakan jalan penghubung utama yang berlubang dan kerap tergenang air pada Minggu pagi (20/12/2026). Kondisi tersebut dinilai membahayakan pengguna jalan, terutama pelajar dan pengendara sepeda motor yang melintas setiap hari.\n\nKerusakan dipicu oleh saluran drainase di sisi jalan yang tersumbat sejak dua pekan terakhir. Akibatnya, setiap kali hujan deras turun, air meluap ke badan jalan dan menutupi lubang-lubang aspal sehingga sulit dihindari pengendara.\n\nKetua RT setempat menyatakan insiden kecelakaan sudah berulang kali terjadi dalam beberapa hari terakhir. \"Sudah dua kali motor jatuh minggu ini,\" ujarnya.\n\nWarga berharap pemerintah setempat dan dinas terkait segera turun tangan membersihkan saluran drainase serta memperbaiki badan jalan yang rusak guna mencegah korban berikutnya.",
-        catatan_redaksi: "Redaksi LugasPublik telah berupaya meminta konfirmasi kepada pihak kelurahan setempat melalui pesan WhatsApp pada Minggu (20/12/2026). Hingga berita ini diterbitkan, pihak kelurahan belum memberikan tanggapan resmi."
-      },
-      {
-        id: "berita-001",
-        judul: "Warga Minta Transparansi Jadwal Perbaikan Jalan Penghubung Desa",
-        rubrik: "Kebijakan & Layanan",
-        utama: false,
-        ringkasan: "Sejumlah perwakilan warga menanyakan kepastian anggaran dan jadwal pengerjaan perbaikan jalan penghubung yang sebelumnya dijanjikan.",
-        gambar: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80",
-        caption: "Ilustrasi pemeriksaan dokumen dan jadwal layanan (Dok. Istimewa)",
-        penulis: "Uus Nursamsu",
-        tanggal: "19 Des 2026, 10:00 WIB",
-        lokasi: "BOGOR",
-        isi: "Perwakilan warga menyampaikan aspirasi agar pemerintah daerah membuka jadwal dan rincian anggaran perbaikan jalan penghubung yang menjadi akses utama kegiatan ekonomi dan pendidikan warga.\n\nTransparansi jadwal dinilai penting agar warga dapat memantau progres pekerjaan sekaligus menyiapkan jalur alternatif selama masa perbaikan berlangsung.",
-        catatan_redaksi: ""
-      },
-      {
-        id: "berita-003",
-        judul: "CEK FAKTA: Beredar Pesan Berantai Soal Perubahan Jam Layanan Administrasi Warga",
-        rubrik: "Laporan Khusus",
-        utama: false,
-        ringkasan: "Pesan di grup percakapan menyebut layanan tutup lebih awal mulai bulan depan. Berikut hasil penelusuran berdasarkan pengumuman resmi.",
-        gambar: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=80",
-        caption: "Ilustrasi verifikasi informasi publik (Dok. Redaksi)",
-        penulis: "Uus Nursamsu",
-        tanggal: "18 Des 2026, 16:00 WIB",
-        lokasi: "KABUPATEN BOGOR",
-        isi: "Sebuah pesan berantai yang beredar luas di grup WhatsApp warga mengklaim jam operasional layanan administrasi kependudukan akan dikurangi drastis.\n\nDari hasil pemeriksaan terhadap pengumuman resmi yang berlaku, informasi tersebut tidak tepat. Layanan administrasi tetap beroperasi pada hari dan jam kerja normal.",
-        catatan_redaksi: "Pemeriksaan dilakukan dengan mencocokkan isi pesan berantai terhadap informasi resmi layanan publik."
-      },
-      {
-        id: "berita-004",
-        judul: "Catatan Pengelola: Membuka Ruang Aduan Warga dan Komitmen Verifikasi Berimbang",
-        rubrik: "Opini & Pengumuman",
-        utama: false,
-        ringkasan: "LugasPublik mengajak masyarakat sekitar berbagi informasi persoalan publik yang disertai fakta, foto, atau dokumen pendukung.",
-        gambar: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80",
-        caption: "Ilustrasi penulisan dan penyuntingan informasi warga (Dok. Redaksi)",
-        penulis: "Uus Nursamsu",
-        tanggal: "17 Des 2026, 09:00 WIB",
-        lokasi: "BOGOR",
-        isi: "Sebagai portal informasi independen yang dikelola secara mandiri, LugasPublik berkomitmen menghadirkan kabar lokal yang jernih, relevan, dan tidak sensasional.\n\nSetiap informasi yang masuk akan ditinjau dan diupayakan konfirmasinya kepada pihak terkait sebelum ditayangkan demi menjaga keberimbangan.",
-        catatan_redaksi: "Pengumuman resmi pengelola LugasPublik."
-      }
-    ];
-
-    const KONTEN_INFO = {
-      redaksi: {
-        judul: "Pengelola & Redaksi",
-        isi: `
-          <p><strong>LugasPublik</strong> adalah portal informasi dan jurnalisme warga independen yang berfokus pada penyajian berita lokal, isu pelayanan publik, dan informasi kemasyarakatan di wilayah <strong>Kota dan Kabupaten Bogor</strong>.</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong>Pendiri, Pengelola & Penanggung Jawab:</strong> Uus Nursamsu</li>
-            <li><strong>Alamat Domisili:</strong> [Alamat Lengkap / Desa atau Kelurahan, Kecamatan, Kota/Kabupaten]</li>
-            <li><strong>Email Redaksi:</strong> [email@domain.id]</li>
-            <li><strong>WhatsApp Layanan & Aduan:</strong> [Nomor WhatsApp Resmi]</li>
-          </ul>
-          <p class="p-3 bg-[#F4F5F7] border-l-4 border-[#111827] text-xs text-[#4B5563]">
-            <strong>Catatan Transparansi:</strong> Saat ini LugasPublik dikelola secara independen oleh perorangan dan <strong>belum berbadan hukum perusahaan pers maupun terverifikasi Dewan Pers</strong>.
-          </p>
-        `
-      },
-      pedoman: {
-        judul: "Pedoman Media Siber",
-        isi: `
-          <p>Pengelolaan konten di <strong>LugasPublik</strong> berupaya menjunjung tinggi prinsip verifikasi, akurasi, dan keberimbangan yang mengacu pada Pedoman Pemberitaan Media Siber:</p>
-          <ol class="list-decimal pl-5 space-y-1.5">
-            <li><strong>Verifikasi & Keberimbangan:</strong> Setiap informasi diupayakan melewati verifikasi dan konfirmasi dari pihak terkait sebelum diterbitkan.</li>
-            <li><strong>Ralat & Koreksi:</strong> Kekeliruan fakta tidak dihapus diam-diam, melainkan diperbaiki secara transparan disertai catatan perubahan.</li>
-            <li><strong>Iklan & Kerja Sama:</strong> Setiap konten berbayar wajib diberi label jelas (<em>Iklan/Advertorial</em>) dan dipisahkan dari berita warga.</li>
-          </ol>
-        `
-      },
-      disclaimer: {
-        judul: "Disclaimer & Ketentuan Informasi",
-        isi: `
-          <ol class="list-decimal pl-5 space-y-1.5">
-            <li>Seluruh berita disusun berdasarkan pengamatan, dokumen, dan keterangan narasumber yang dapat dipertanggungjawabkan saat penulisan.</li>
-            <li>Konten berlabel <strong>Opini</strong> merupakan pandangan pribadi penulis dan tidak selalu mencerminkan sikap pengelola situs.</li>
-            <li>Pembaca diperbolehkan mengutip sebagian isi berita dengan wajib mencantumkan sumber <strong>LugasPublik</strong> beserta tautan aslinya.</li>
-          </ol>
-        `
-      },
-      "hak-jawab": {
-        judul: "Mekanisme Hak Jawab & Koreksi",
-        isi: `
-          <p>Apabila Anda menemukan kekeliruan data, salah eja, atau ingin menyampaikan klarifikasi/hak jawab atas pemberitaan kami, silakan kirimkan secara gratis melalui saluran resmi berikut:</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong>Email:</strong> [email@domain.id]</li>
-            <li><strong>WhatsApp:</strong> [Nomor WhatsApp Resmi]</li>
-          </ul>
-          <p>Mohon sertakan: (1) Nama lengkap & kontak aktif, (2) Judul/tautan berita, (3) Bagian yang dikoreksi, dan (4) Penjelasan/bukti pendukung (jika ada). Pengajuan akan ditinjau dalam waktu <strong>1 x 24 jam</strong> kerja.</p>
-        `
-      }
-    };
-
     let semuaBerita = [];
     let rubrikAktif = 'Semua';
 
-    async function muatBerita() {
-      try {
-        const res = await fetch('data/berita.json?t=' + Date.now());
-        if (!res.ok) throw new Error('File data/berita.json belum ditemukan');
-        const data = await res.json();
-        semuaBerita = Array.isArray(data) ? data : (data.berita || []);
-        if (semuaBerita.length === 0) throw new Error('Isi berita.json masih kosong');
-      } catch (err) {
-        semuaBerita = BERITA_CADANGAN;
-        const info = document.getElementById('info-status');
-        info.classList.remove('hidden');
-        info.innerHTML = 'Mode pratinjau: menampilkan contoh berita bawaan (<code>data/berita.json</code> akan otomatis terbaca saat sudah diunggah ke GitHub Pages).';
+    const CONTOH_CADANGAN = [
+      {
+        id: 'contoh-1',
+        judul: 'Pembangunan Akses Menuju Stasiun Ciomas Berbasis CSR: Antara Solusi Konektivitas dan Kepastian Hukum Agraria',
+        rubrik: 'Opini & Pengumuman',
+        utama: true,
+        ringkasan: 'Bedah tata ruang wilayah dan agraria atas pemanfaatan aset PT KAI untuk pembangunan akses menuju Stasiun Ciomas.',
+        gambar: '',
+        caption: 'Dok. LugasPublik',
+        penulis: 'Uus Nursamsu',
+        tanggal: '23 Des 2026, 17:00 WIB',
+        lokasi: 'BOGOR',
+        isi: 'Kerja sama antara Pemkot Bogor dan PT KAI dalam membangun akses menuju Stasiun Ciomas membutuhkan kepastian hukum agraria dan standar keselamatan publik.\n\nIni adalah tampilan pratinjau otomatis karena file data/berita.json tidak ditemukan di mode pratinjau lokal. Saat diunggah ke GitHub Anda, seluruh berita dari data/berita.json akan otomatis tampil.',
+        catatan_redaksi: 'Tampilan pratinjau otomatis.'
+      },
+      {
+        id: 'contoh-2',
+        judul: 'Reaktivasi Stasiun Ciomas dalam Kacamata Tata Ruang: Mengapa Sepinya Penumpang adalah Alarm Perencanaan?',
+        rubrik: 'Opini & Pengumuman',
+        utama: false,
+        ringkasan: 'Analisis mendalam perspektif tata ruang kota dan perkeretaapian mengenai reaktivasi Stasiun Ciomas.',
+        gambar: '',
+        caption: 'Dok. LugasPublik',
+        penulis: 'Uus Nursamsu',
+        tanggal: '22 Des 2026, 14:36 WIB',
+        lokasi: 'BOGOR',
+        isi: 'Rendahnya okupansi penumpang di Stasiun Ciomas menjadi alarm perencanaan yang perlu dijawab lewat perbaikan akses first-mile dan integrasi angkutan pengumpan.',
+        catatan_redaksi: 'Tampilan pratinjau otomatis.'
       }
-      renderBeranda();
-    }
+    ];
 
     function escapeHTML(str) {
       return String(str || '')
@@ -347,52 +206,86 @@
       `;
     }
 
-    function renderBeranda() {
-      document.getElementById('view-beranda').classList.remove('hidden');
-      document.getElementById('view-artikel').classList.add('hidden');
+    function hitungWaktuBaca(teks) {
+      const jumlahKata = String(teks || '').trim().split(/\s+/).filter(Boolean).length;
+      const menit = Math.max(1, Math.ceil(jumlahKata / 180));
+      return `${menit} menit baca`;
+    }
 
-      const dataFilter = rubrikAktif === 'Semua'
+    function tampilkanTanggalHariIni() {
+      const el = document.getElementById('tanggal-hari-ini');
+      if (!el) return;
+      const opsi = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      const tgl = new Date().toLocaleDateString('id-ID', opsi);
+      el.textContent = `${tgl} • Edisi Bogor`;
+    }
+
+    async function muatBerita() {
+      try {
+        const res = await fetch('data/berita.json?v=' + Date.now());
+        if (!res.ok) throw new Error('Gagal memuat JSON');
+        const data = await res.json();
+        semuaBerita = Array.isArray(data) && data.length > 0 ? data : CONTOH_CADANGAN;
+      } catch (e) {
+        semuaBerita = CONTOH_CADANGAN;
+      }
+      renderBeranda();
+    }
+
+    function filterRubrik(rubrik) {
+      rubrikAktif = rubrik;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-[#111827]', 'text-white', 'font-bold');
+        btn.classList.add('bg-[#F4F5F7]', 'text-[#111827]', 'font-semibold');
+      });
+      const aktif = document.getElementById('btn-' + rubrik);
+      if (aktif) {
+        aktif.classList.add('bg-[#111827]', 'text-white', 'font-bold');
+        aktif.classList.remove('bg-[#F4F5F7]', 'text-[#111827]', 'font-semibold');
+      }
+      kembaliKeBeranda();
+      renderBeranda();
+    }
+
+    function renderBeranda() {
+      const list = rubrikAktif === 'Semua'
         ? semuaBerita
         : semuaBerita.filter(b => b.rubrik === rubrikAktif);
 
-      document.getElementById('judul-rubrik').textContent = rubrikAktif === 'Semua' ? 'Berita Terbaru' : rubrikAktif;
-      document.getElementById('jumlah-berita').textContent = `${dataFilter.length} berita`;
+      document.getElementById('judul-daftar').textContent = rubrikAktif === 'Semua' ? 'Berita Terbaru' : rubrikAktif;
+      document.getElementById('jumlah-berita').textContent = `${list.length} berita`;
 
-      const wadahHero = document.getElementById('wadah-hero');
-      const wadahBerita = document.getElementById('wadah-berita');
+      const heroEl = document.getElementById('wadah-hero');
+      const gridEl = document.getElementById('wadah-grid');
 
-      if (dataFilter.length === 0) {
-        wadahHero.innerHTML = '';
-        wadahBerita.innerHTML = '<p class="text-sm text-[#4B5563] col-span-full">Belum ada berita di rubrik ini.</p>';
+      if (list.length === 0) {
+        heroEl.innerHTML = '';
+        gridEl.innerHTML = `<p class="text-sm text-[#4B5563] col-span-full py-10 text-center">Belum ada berita di rubrik ini.</p>`;
         return;
       }
 
-      let daftarGrid = dataFilter;
-      if (rubrikAktif === 'Semua') {
-        const hero = dataFilter.find(b => b.utama) || dataFilter[0];
-        daftarGrid = dataFilter.filter(b => b.id !== hero.id);
+      const hero = list.find(b => b.utama) || list[0];
+      const lainnya = list.filter(b => b.id !== hero.id);
 
-        wadahHero.innerHTML = `
-          <div onclick="bukaArtikel('${escapeHTML(hero.id)}')"
-            class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-6 border-b border-[#E5E7EB] cursor-pointer group">
-            <div class="lg:col-span-7 overflow-hidden rounded">
+      heroEl.innerHTML = `
+        <article onclick="bukaArtikel('${escapeHTML(hero.id)}')" class="cursor-pointer group border-b border-[#E5E7EB] pb-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7 overflow-hidden rounded">
               ${hero.gambar
                 ? `<img src="${escapeHTML(hero.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(hero.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.02] transition duration-300" />`
                 : placeholderGambar(hero.rubrik)}
             </div>
-            <div class="lg:col-span-5">
-              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-white bg-[#B91C1C] px-2 py-0.5 rounded mb-2">
+            <div class="md:col-span-5">
+              <span class="inline-block px-2.5 py-1 bg-[#B91C1C] text-white text-[10px] font-bold uppercase tracking-wider rounded mb-2.5">
                 Laporan Utama • ${escapeHTML(hero.rubrik)}
               </span>
-              <h2 class="font-serif-editorial text-2xl sm:text-3xl font-bold leading-tight text-[#111827] group-hover:text-[#B91C1C] transition">
+              <h1 class="font-serif-editorial text-2xl sm:text-[28px] font-bold leading-tight text-[#111827] group-hover:text-[#B91C1C] transition mb-3">
                 ${escapeHTML(hero.judul)}
-              </h2>
-              <p class="text-sm sm:text-base text-[#4B5563] mt-3 leading-relaxed">
-                ${escapeHTML(hero.ringkasan)}
-              </p>
+              </h1>
+              <p class="text-sm text-[#4B5563] leading-relaxed">${escapeHTML(hero.ringkasan)}</p>
               <div class="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-[#F4F5F7]">
                 <span class="text-xs font-medium text-[#4B5563]">
-                  ${escapeHTML(hero.penulis)} • ${escapeHTML(hero.tanggal)}
+                  ${escapeHTML(hero.penulis)} • ${escapeHTML(hero.tanggal)} • <span class="text-[#111827] font-semibold">${hitungWaktuBaca(hero.isi)}</span>
                 </span>
                 <span class="inline-flex items-center gap-1 text-xs font-bold text-[#B91C1C] group-hover:underline">
                   Baca Selengkapnya →
@@ -400,103 +293,78 @@
               </div>
             </div>
           </div>
-        `;
-      } else {
-        wadahHero.innerHTML = '';
-      }
+        </article>
+      `;
 
-      wadahBerita.innerHTML = daftarGrid.map(item => `
-        <div onclick="bukaArtikel('${escapeHTML(item.id)}')"
-          class="flex flex-col border-b border-[#E5E7EB] pb-4 cursor-pointer group">
+      gridEl.innerHTML = lainnya.map(item => `
+        <article onclick="bukaArtikel('${escapeHTML(item.id)}')" class="cursor-pointer group flex flex-col border-b border-[#E5E7EB] pb-5">
           <div class="mb-3 overflow-hidden rounded">
             ${item.gambar
-              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.02] transition duration-300" />`
+              ? `<img src="${escapeHTML(item.gambar)}" onerror="this.src='https://placehold.co/800x450/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(item.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
               : placeholderGambar(item.rubrik)}
           </div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C]">
-            ${escapeHTML(item.rubrik)}
-          </span>
-          <h3 class="font-serif-editorial text-lg font-bold leading-snug text-[#111827] mt-1 group-hover:text-[#B91C1C] transition">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] mb-1">${escapeHTML(item.rubrik)}</span>
+          <h3 class="font-serif-editorial text-lg font-bold leading-snug text-[#111827] group-hover:text-[#B91C1C] transition mb-2">
             ${escapeHTML(item.judul)}
           </h3>
-          <p class="text-sm text-[#4B5563] mt-2 line-clamp-2">
-            ${escapeHTML(item.ringkasan)}
-          </p>
-          <div class="flex items-center justify-between gap-2 text-xs font-medium text-[#4B5563] mt-auto pt-3">
-            <span>${escapeHTML(item.penulis)} • ${escapeHTML(item.tanggal)}</span>
+          <p class="text-xs text-[#4B5563] leading-relaxed mb-3">${escapeHTML(item.ringkasan)}</p>
+          <div class="flex items-center justify-between gap-2 text-xs font-medium text-[#4B5563] mt-auto pt-2">
+            <span>${escapeHTML(item.tanggal)} • ${hitungWaktuBaca(item.isi)}</span>
             <span class="text-[#B91C1C] font-bold shrink-0 group-hover:underline">Baca Selengkapnya →</span>
           </div>
-        </div>
+        </article>
       `).join('');
-    }
-
-    function filterRubrik(rubrik) {
-      rubrikAktif = rubrik;
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const aktif = btn.dataset.rubrik === rubrik;
-        btn.className = aktif
-          ? 'nav-btn px-3 py-1.5 text-xs sm:text-sm font-semibold rounded bg-[#111827] text-white transition'
-          : 'nav-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded bg-[#F4F5F7] text-[#111827] hover:bg-gray-200 transition';
-      });
-      renderBeranda();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function bukaArtikel(id) {
       const b = semuaBerita.find(item => item.id === id);
       if (!b) return;
 
-      document.getElementById('view-beranda').classList.add('hidden');
-      document.getElementById('view-artikel').classList.remove('hidden');
+      const paragraf = String(b.isi || '').split(/\n\s*\n/).filter(Boolean);
+      const htmlIsi = paragraf.map((p, idx) => {
+        if (idx === 0 && b.lokasi) {
+          return `<p><strong class="uppercase tracking-wide">${escapeHTML(b.lokasi)}, LugasPublik —</strong> ${escapeHTML(p)}</p>`;
+        }
+        return `<p>${escapeHTML(p)}</p>`;
+      }).join('');
 
-      const paragrafHTML = (b.isi || '')
-        .split('\n')
-        .map(p => p.trim())
-        .filter(Boolean)
-        .map((p, idx) => {
-          if (idx === 0) {
-            return `<p class="mb-5 text-[17px] sm:text-[18px] leading-[1.7] text-[#111827]"><strong class="uppercase">${escapeHTML(b.lokasi || 'BOGOR')}, LugasPublik —</strong> ${escapeHTML(p)}</p>`;
-          }
-          return `<p class="mb-5 text-[17px] sm:text-[18px] leading-[1.7] text-[#111827]">${escapeHTML(p)}</p>`;
-        }).join('');
+      const waTeks = encodeURIComponent(`${b.judul}\n\nBaca selengkapnya di LugasPublik: ${window.location.href}`);
+      const terkait = semuaBerita.filter(item => item.id !== b.id).slice(0, 3);
 
-      document.getElementById('isi-artikel').innerHTML = `
-        <div class="text-xs font-medium text-[#4B5563] mb-2">
+      document.getElementById('isi-halaman-artikel').innerHTML = `
+        <div class="text-xs text-[#4B5563] mb-2">
           Beranda › <span class="text-[#B91C1C] font-bold uppercase">${escapeHTML(b.rubrik)}</span>
         </div>
-        <h1 class="font-serif-editorial text-2xl sm:text-4xl font-bold leading-tight text-[#111827] mb-3">
+        <h1 class="font-serif-editorial text-2xl sm:text-[34px] font-bold leading-tight text-[#111827] mb-3">
           ${escapeHTML(b.judul)}
         </h1>
-        <p class="text-base text-[#4B5563] leading-relaxed mb-4">
+        <p class="text-sm sm:text-base text-[#4B5563] leading-relaxed mb-4">
           ${escapeHTML(b.ringkasan)}
         </p>
 
         <div class="flex flex-wrap items-center justify-between gap-3 py-3 mb-5 border-y border-[#E5E7EB] text-xs text-[#4B5563]">
           <div>
-            Oleh <strong class="text-[#111827]">${escapeHTML(b.penulis)}</strong> • ${escapeHTML(b.tanggal)}
+            Oleh <strong class="text-[#111827]">${escapeHTML(b.penulis)}</strong> • ${escapeHTML(b.tanggal)} • <span class="font-semibold text-[#111827]">${hitungWaktuBaca(b.isi)}</span>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="bagikanWA('${escapeHTML(b.judul)}')" class="px-2.5 py-1 bg-green-700 text-white rounded font-semibold hover:bg-green-800">
-              Share WA
-            </button>
-            <button onclick="salinTautan()" class="px-2.5 py-1 bg-[#F4F5F7] text-[#111827] border border-gray-300 rounded font-medium hover:bg-gray-200">
-              Salin Link
-            </button>
+            <a href="https://wa.me/?text=${waTeks}" target="_blank" rel="noopener" class="px-3 py-1.5 bg-[#16A34A] text-white font-bold rounded hover:bg-[#15803D] transition">Share WA</a>
+            <button onclick="salinTautan()" class="px-3 py-1.5 border border-[#E5E7EB] text-[#111827] font-semibold rounded hover:bg-[#F4F5F7] transition">Salin Link</button>
           </div>
         </div>
 
-        ${b.gambar ? `
-          <figure class="mb-6">
-            <img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-cover rounded" />
-            ${b.caption ? `<figcaption class="text-xs text-[#4B5563] italic mt-2">${escapeHTML(b.caption)}</figcaption>` : ''}
-          </figure>
-        ` : ''}
+        <figure class="mb-6">
+          ${b.gambar
+            ? `<img src="${escapeHTML(b.gambar)}" onerror="this.src='https://placehold.co/1200x675/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(b.judul)}" class="w-full aspect-video object-cover rounded" />`
+            : placeholderGambar(b.rubrik)}
+          ${b.caption ? `<figcaption class="text-xs italic text-[#4B5563] mt-2">${escapeHTML(b.caption)}</figcaption>` : ''}
+        </figure>
 
-        <div>${paragrafHTML}</div>
+        <div class="isi-artikel">${htmlIsi}</div>
 
         ${b.catatan_redaksi ? `
-          <div class="mt-6 p-4 bg-[#F4F5F7] border-l-4 border-[#111827] text-sm text-[#111827] leading-relaxed">
-            <strong>Catatan Redaksi:</strong> ${escapeHTML(b.catatan_redaksi)}
+          <div class="bg-[#F4F5F7] border-l-4 border-[#111827] p-4 rounded-r my-6 text-xs text-[#111827] leading-relaxed">
+            <strong class="block uppercase tracking-wider mb-1">Catatan Redaksi</strong>
+            ${escapeHTML(b.catatan_redaksi)}
           </div>
         ` : ''}
 
@@ -506,19 +374,97 @@
             Ajukan melalui Mekanisme Hak Jawab
           </button>.
         </div>
+
+        ${terkait.length > 0 ? `
+          <section class="mt-10 pt-6 border-t-2 border-[#111827]">
+            <h2 class="font-serif-editorial text-lg font-bold text-[#111827] border-l-4 border-[#B91C1C] pl-3 mb-4">
+              Baca Juga
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              ${terkait.map(t => `
+                <div onclick="bukaArtikel('${escapeHTML(t.id)}')" class="cursor-pointer group">
+                  <div class="mb-2 overflow-hidden rounded">
+                    ${t.gambar
+                      ? `<img src="${escapeHTML(t.gambar)}" onerror="this.src='https://placehold.co/600x340/F4F5F7/111827?text=LugasPublik'" alt="${escapeHTML(t.judul)}" class="w-full aspect-video object-cover rounded group-hover:scale-[1.03] transition duration-300" />`
+                      : placeholderGambar(t.rubrik)}
+                  </div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#B91C1C]">${escapeHTML(t.rubrik)}</span>
+                  <h3 class="font-serif-editorial text-sm font-bold leading-snug text-[#111827] mt-0.5 group-hover:text-[#B91C1C] transition">
+                    ${escapeHTML(t.judul)}
+                  </h3>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        ` : ''}
       `;
 
+      document.getElementById('view-beranda').classList.add('hidden');
+      document.getElementById('view-artikel').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function kembaliBeranda() {
-      renderBeranda();
+    function kembaliKeBeranda() {
+      document.getElementById('view-artikel').classList.add('hidden');
+      document.getElementById('view-beranda').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function bagikanWA(judul) {
-      const teks = `*${judul}*\n\nBaca selengkapnya di LugasPublik:\n${window.location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, '_blank');
+    function bukaPencarian() {
+      document.getElementById('modal-cari').classList.remove('hidden');
+      setTimeout(() => document.getElementById('input-cari').focus(), 100);
+      prosesCari('');
+    }
+
+    function prosesCari(q) {
+      const k = q.trim().toLowerCase();
+      const box = document.getElementById('hasil-cari');
+      if (!k) {
+        box.innerHTML = `<div class="p-4 text-xs text-[#4B5563] text-center">Ketik kata kunci untuk mencari berita.</div>`;
+        return;
+      }
+      const cocok = semuaBerita.filter(b =>
+        String(b.judul).toLowerCase().includes(k) ||
+        String(b.rubrik).toLowerCase().includes(k) ||
+        String(b.ringkasan).toLowerCase().includes(k)
+      );
+      if (cocok.length === 0) {
+        box.innerHTML = `<div class="p-4 text-xs text-[#4B5563] text-center">Tidak ditemukan berita untuk "${escapeHTML(q)}".</div>`;
+        return;
+      }
+      box.innerHTML = cocok.map(b => `
+        <button onclick="bukaArtikel('${escapeHTML(b.id)}'); tutupModal('modal-cari');" class="w-full text-left p-3 hover:bg-[#F4F5F7] rounded block">
+          <div class="text-[10px] font-bold uppercase text-[#B91C1C]">${escapeHTML(b.rubrik)}</div>
+          <div class="font-serif-editorial font-bold text-sm text-[#111827]">${escapeHTML(b.judul)}</div>
+        </button>
+      `).join('');
+    }
+
+    const INFO_MODAL = {
+      pengelola: {
+        judul: 'Pengelola & Redaksi',
+        isi: `<p><strong>LugasPublik</strong> adalah portal informasi dan jurnalisme warga independen untuk wilayah Kota dan Kabupaten Bogor.</p><p><strong>Pengelola:</strong> Uus Nursamsu</p>`
+      },
+      disclaimer: {
+        judul: 'Disclaimer',
+        isi: `<p>Seluruh berita disusun berdasarkan pengamatan dan data yang dapat dipertanggungjawabkan pada saat penulisan. Tulisan berlabel <em>Opini &amp; Pengumuman</em> merupakan pandangan penulis.</p>`
+      },
+      'hak-jawab': {
+        judul: 'Hak Jawab & Koreksi',
+        isi: `<p>Jika terdapat kekeliruan data atau Anda ingin menyampaikan hak jawab, silakan hubungi kontak resmi pengelola LugasPublik dengan menyertakan judul berita dan uraian klarifikasi.</p>`
+      }
+    };
+
+    function bukaModalInfo(jenis) {
+      const data = INFO_MODAL[jenis];
+      if (!data) return;
+      document.getElementById('modal-info-judul').textContent = data.judul;
+      document.getElementById('modal-info-isi').innerHTML = data.isi;
+      document.getElementById('modal-info').classList.remove('hidden');
+    }
+
+    function tutupModal(id) {
+      document.getElementById(id).classList.add('hidden');
     }
 
     function salinTautan() {
@@ -528,53 +474,13 @@
       dummy.select();
       document.execCommand('copy');
       document.body.removeChild(dummy);
-      tampilToast('Tautan berhasil disalin!');
-    }
-
-    function tampilToast(pesan) {
       const t = document.getElementById('toast');
-      t.textContent = pesan;
+      t.textContent = 'Tautan berhasil disalin!';
       t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 2500);
     }
 
-    function bukaModalCari() {
-      document.getElementById('modal-cari').classList.remove('hidden');
-      document.getElementById('input-cari').focus();
-      jalankanCari();
-    }
-    function tutupModalCari() {
-      document.getElementById('modal-cari').classList.add('hidden');
-    }
-    function jalankanCari() {
-      const q = document.getElementById('input-cari').value.toLowerCase().trim();
-      const hasil = semuaBerita.filter(b =>
-        b.judul.toLowerCase().includes(q) ||
-        b.ringkasan.toLowerCase().includes(q) ||
-        b.rubrik.toLowerCase().includes(q)
-      );
-      document.getElementById('hasil-cari').innerHTML = hasil.length
-        ? hasil.map(b => `
-            <div onclick="tutupModalCari(); bukaArtikel('${escapeHTML(b.id)}')"
-              class="p-2.5 rounded hover:bg-[#F4F5F7] cursor-pointer border-b border-[#E5E7EB]">
-              <div class="text-[11px] font-bold uppercase text-[#B91C1C]">${escapeHTML(b.rubrik)}</div>
-              <div class="font-semibold text-[#111827]">${escapeHTML(b.judul)}</div>
-            </div>
-          `).join('')
-        : '<p class="text-xs text-[#4B5563]">Tidak ada berita yang cocok.</p>';
-    }
-
-    function bukaModalInfo(kunci) {
-      const item = KONTEN_INFO[kunci];
-      if (!item) return;
-      document.getElementById('modal-info-judul').textContent = item.judul;
-      document.getElementById('modal-info-isi').innerHTML = item.isi;
-      document.getElementById('modal-info').classList.remove('hidden');
-    }
-    function tutupModalInfo() {
-      document.getElementById('modal-info').classList.add('hidden');
-    }
-
+    tampilkanTanggalHariIni();
     muatBerita();
   </script>
 </body>
