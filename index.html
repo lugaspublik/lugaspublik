@@ -167,7 +167,7 @@
         </p>
       </div>
       <div class="flex flex-wrap gap-5 text-xs font-semibold uppercase tracking-wide items-start">
-        <button onclick="bukaModalInfo('pengelola')" class="hover:text-white transition">Pengelola &amp; Redaksi</button>
+        <button onclick="bukaModalInfo('pengelola')" class="hover:text-white transition">Tentang Kami &amp; Redaksi</button>
         <button onclick="bukaModalInfo('pedoman-siber')" class="hover:text-white transition">Pedoman Media Siber</button>
         <button onclick="bukaModalInfo('disclaimer')" class="hover:text-white transition">Disclaimer</button>
         <button onclick="bukaModalInfo('hak-jawab')" class="hover:text-white transition">Hak Jawab &amp; Koreksi</button>
@@ -551,7 +551,15 @@
           </div>
         ` : ''}
 
-        <div class="mt-6 p-4 border border-[#E5E7EB] rounded text-xs text-[#4B5563] leading-relaxed">
+        <div class="flex flex-wrap items-center justify-between gap-3 py-4 mt-6 border-t border-[#E5E7EB]">
+          <span class="text-xs font-semibold text-[#4B5563]">Bagikan artikel ini:</span>
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/?text=${waTeks}" target="_blank" rel="noopener" class="px-3.5 py-1.5 bg-[#16A34A] text-white text-xs font-bold rounded hover:bg-[#15803D] transition">Share WA</a>
+            <button onclick="salinTautan('${escapeHTML(urlArtikel)}')" class="px-3.5 py-1.5 border border-[#E5E7EB] text-[#111827] text-xs font-semibold rounded hover:bg-[#F4F5F7] transition">Salin Link</button>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 border border-[#E5E7EB] rounded text-xs text-[#4B5563] leading-relaxed">
           Menemukan kekeliruan data atau ingin menyampaikan klarifikasi/hak jawab?
           <button onclick="bukaModalInfo('hak-jawab')" class="text-[#B91C1C] font-semibold underline ml-1">
             Ajukan melalui Mekanisme Hak Jawab
@@ -736,4 +744,3 @@
   </script>
 </body>
 </html>
-```
